@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+/* Base */
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #eaf2ff;
+  background: #071426;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(41, 112, 190, 0.28), transparent 32rem),
+    radial-gradient(circle at 85% 75%, rgba(22, 169, 190, 0.16), transparent 30rem),
+    linear-gradient(135deg, #071426 0%, #0b1e36 48%, #102b48 100%);
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+#root > div:first-child {
+  position: relative;
+  z-index: 2;
+  padding: 22px 7%;
+  background: rgba(5, 17, 33, 0.72);
+  border-bottom: 1px solid rgba(164, 196, 235, 0.13);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(16px);
+}
+
+#root > div:first-child h1 {
+  position: static;
+  width: fit-content;
+  margin: 0 auto;
+  font-size: 1.35rem;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+}
+
+/* Main content */
+#root > div:nth-child(2) {
+  width: min(1080px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 64px 0 76px;
+  flex: 1;
+}
+
+#root > div:nth-child(2) > h1 {
+  margin: 0;
+  color: #f5f9ff;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+
+#root > div:nth-child(2) > p {
+  margin: 14px 0 0;
+  color: #a9bdd6;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+}
+
+/* Search and weather cards */
+#root > div:nth-child(2) .grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  width: 100%;
+  margin: 42px 0 0;
+}
+
+#root > div:nth-child(2) .grid > div > div {
+  min-height: 190px;
+  height: 100%;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid rgba(175, 207, 245, 0.17);
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(25, 52, 82, 0.88), rgba(14, 35, 59, 0.88));
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.19);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  backdrop-filter: blur(14px);
+}
+
+#root > div:nth-child(2) .grid > div > div:hover {
+  transform: translateY(-4px);
+  border-color: rgba(106, 190, 255, 0.48);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.26);
+}
+
+#root > div:nth-child(2) .grid h1 {
+  margin: 0 0 14px;
+  color: #c2d6ee;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+}
+
+#root > div:nth-child(2) .grid h2 {
+  margin: 0;
+  color: #f5fbff;
+  text-align: center;
+  font-size: clamp(1.8rem, 3vw, 2.45rem);
+  line-height: 1.2;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+/* Search panel */
+#root > div:nth-child(2) .grid > div:first-child > div {
+  background:
+    radial-gradient(circle at 90% 10%, rgba(59, 170, 224, 0.18), transparent 13rem),
+    linear-gradient(145deg, rgba(27, 70, 105, 0.96), rgba(14, 43, 70, 0.96));
+}
+
+#root > div:nth-child(2) .grid input {
+  width: 100%;
+  min-height: 50px;
+  margin: 2px 0 14px;
+  padding: 0 16px;
+  color: #f5fbff;
+  font: inherit;
+  background: rgba(4, 18, 34, 0.58);
+  border: 1px solid rgba(177, 208, 241, 0.25);
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+#root > div:nth-child(2) .grid input::placeholder {
+  color: #8199b5;
+}
+
+#root > div:nth-child(2) .grid input:focus {
+  border-color: #55b8f4;
+  background: rgba(4, 18, 34, 0.82);
+  box-shadow: 0 0 0 4px rgba(64, 173, 239, 0.14);
+}
+
+#root > div:nth-child(2) .grid button {
+  min-height: 46px;
+  margin: 0 auto;
+  padding: 0 28px;
+  color: #062039;
+  font: inherit;
+  font-weight: 750;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #80dcff, #52b8f4);
+  box-shadow: 0 8px 20px rgba(53, 169, 229, 0.2);
+  cursor: pointer;
+  transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease;
+}
+
+#root > div:nth-child(2) .grid button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 12px 24px rgba(53, 169, 229, 0.28);
+}
+
+#root > div:nth-child(2) .grid button:active {
+  transform: translateY(0);
+}
+
+/* Footer */
+#root > div:last-child {
+  padding: 22px 20px;
+  background: rgba(5, 17, 33, 0.72);
+  border-top: 1px solid rgba(164, 196, 235, 0.13);
+  backdrop-filter: blur(16px);
+}
+
+#root > div:last-child h1 {
+  position: static;
+  width: fit-content;
+  margin: 0 auto;
+  color: #8fa9c6;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Smaller screens */
+@media (max-width: 700px) {
+  #root > div:nth-child(2) {
+    width: min(100% - 32px, 520px);
+    padding: 46px 0 56px;
+  }
+
+  #root > div:nth-child(2) .grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 30px;
+  }
+
+  #root > div:nth-child(2) .grid > div > div {
+    min-height: 165px;
+    padding: 24px;
+  }
+
+  #root > div:first-child {
+    padding: 18px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
